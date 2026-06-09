@@ -29,7 +29,14 @@ fi
 echo "[2/3] Starting API on :8503..."
 /venv/crawler/bin/python -m uvicorn backend.api:app --host 0.0.0.0 --port 8503 &
 
-sleep 1
+# Wait for API to be ready (max 30s)
+for i in $(seq 1 30); do
+    if curl -s http://localhost:8503/api/health > /dev/null 2>&1; then
+        echo "API ready after ${i}s"
+        break
+    fi
+    sleep 1
+done
 
 # ── Start Dashboard ──
 echo "[3/3] Starting Dashboard on :8502..."

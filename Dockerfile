@@ -3,7 +3,7 @@
 FROM python:3.12-slim AS base
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl dnsutils ca-certificates git golang-go \
+    curl dnsutils ca-certificates git \
     && rm -rf /var/lib/apt/lists/*
 
 # ═══════════ Stage: venv-crawler ═══════════

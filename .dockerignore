@@ -4,10 +4,10 @@
 *.md
 data_base/*.bak
 data_base/backups/
+data_base/*.db
 .hermes/
 .pytest_cache/
 __pycache__/
 **/tests/
 **/.venv/
-
-**/tests/
+.env

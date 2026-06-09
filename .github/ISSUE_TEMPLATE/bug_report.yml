@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a problem with BRV Intelligence
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    attributes:
+      label: Docker version
+      placeholder: "docker --version"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: OS
+      placeholder: "Windows 11 / macOS 14 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: What did you do?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: docker compose logs
+      description: Paste output of `docker compose logs brv`
+      render: shell
+  - type: textarea
+    attributes:
+      label: /api/health output
+      description: Paste curl http://localhost:8503/api/health
+      render: json
