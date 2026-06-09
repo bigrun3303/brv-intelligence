@@ -1,0 +1,34 @@
+{
+  "regions": {
+    "middle_east": {
+      "languages": ["en", "ar"],
+      "source_priority": ["website_team_news", "linkedin_manual_import", "local_directory", "yellowpages", "theharvester", "holehe"],
+      "role_keywords": ["procurement", "purchasing", "supply chain", "import", "general manager", "مشتريات", "استيراد", "سلسلة التوريد"]
+    },
+    "central_asia": {
+      "languages": ["en", "ru"],
+      "source_priority": ["website_team_news", "local_directory", "yellowpages", "theharvester", "linkedin_manual_import", "holehe"],
+      "role_keywords": ["procurement", "purchasing", "закупки", "импорт", "снабжение"]
+    },
+    "southeast_asia": {
+      "languages": ["en", "id", "ms", "th", "vi"],
+      "source_priority": ["website_team_news", "local_directory", "yellowpages", "linkedin_manual_import", "theharvester", "holehe"],
+      "role_keywords": ["procurement", "purchasing", "supply chain", "import"]
+    },
+    "australia": {
+      "languages": ["en"],
+      "source_priority": ["website_team_news", "linkedin_manual_import", "local_directory", "theharvester", "yellowpages", "holehe"],
+      "role_keywords": ["procurement", "purchasing", "supply chain", "import", "operations manager"]
+    },
+    "africa": {
+      "languages": ["en", "fr"],
+      "source_priority": ["website_team_news", "local_directory", "yellowpages", "theharvester", "linkedin_manual_import", "holehe"],
+      "role_keywords": ["procurement", "purchasing", "achats", "importation", "approvisionnement"]
+    },
+    "latin_america": {
+      "languages": ["es", "pt", "en"],
+      "source_priority": ["website_team_news", "local_directory", "yellowpages", "linkedin_manual_import", "theharvester", "holehe"],
+      "role_keywords": ["compras", "importación", "importacao", "importação", "abastecimiento", "suprimentos", "comprador internacional"]
+    }
+  }
+}

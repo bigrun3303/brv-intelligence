@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+/venv/
+
+# Database
+*.db
+*.db-journal
+*.db-wal
+*.bak
+
+# External tools (cloned at Docker build time or locally)
+phase-2/tools/KEEP/
+phase-2/tools/DEFER/
+phase-2/external-tools/
+phase-2/evaluations/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+.env
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Hermes Agent
+.hermes/

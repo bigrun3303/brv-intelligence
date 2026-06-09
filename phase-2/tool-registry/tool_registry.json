@@ -1,0 +1,81 @@
+{
+  "tools": [
+    {
+      "toolName": "website_crawler",
+      "enabled": true,
+      "inputTypes": ["domain", "website_url"],
+      "outputTypes": ["EMAIL", "PHONE", "SOCIAL_URL", "EVIDENCE"],
+      "triggers": ["case_created", "new_url_found"],
+      "modes": {"quick": true, "standard": true, "deep": true},
+      "budget": {"maxRunsPerCase": 1, "timeoutSeconds": 30},
+      "requiresLogin": false,
+      "requiresPaidApi": false
+    },
+    {
+      "toolName": "theharvester",
+      "enabled": true,
+      "inputTypes": ["domain"],
+      "outputTypes": ["HOST", "URL", "EMAIL", "EVIDENCE"],
+      "triggers": ["case_created"],
+      "modes": {"quick": false, "standard": true, "deep": true},
+      "budget": {"maxRunsPerCase": 1, "timeoutSeconds": 120},
+      "requiresLogin": false,
+      "requiresPaidApi": false
+    },
+    {
+      "toolName": "mx_check",
+      "enabled": true,
+      "inputTypes": ["email", "domain"],
+      "outputTypes": ["MX_SIGNAL", "EVIDENCE"],
+      "triggers": ["email_candidate_generated"],
+      "modes": {"quick": true, "standard": true, "deep": true},
+      "budget": {"maxRunsPerCase": 10, "timeoutSeconds": 10},
+      "requiresLogin": false,
+      "requiresPaidApi": false
+    },
+    {
+      "toolName": "holehe",
+      "enabled": true,
+      "inputTypes": ["email"],
+      "outputTypes": ["EMAIL_ACTIVITY", "EVIDENCE"],
+      "triggers": ["email_candidate_generated"],
+      "modes": {"quick": false, "standard": true, "deep": true},
+      "budget": {"maxRunsPerCase": 5, "timeoutSeconds": 45},
+      "requiresLogin": false,
+      "requiresPaidApi": false
+    },
+    {
+      "toolName": "phone_validator",
+      "enabled": true,
+      "inputTypes": ["phone", "region"],
+      "outputTypes": ["PHONE_VALIDITY", "EVIDENCE"],
+      "triggers": ["phone_found"],
+      "modes": {"quick": true, "standard": true, "deep": true},
+      "budget": {"maxRunsPerCase": 10, "timeoutSeconds": 10},
+      "requiresLogin": false,
+      "requiresPaidApi": false
+    },
+    {
+      "toolName": "phoneinfoga",
+      "enabled": true,
+      "inputTypes": ["phone"],
+      "outputTypes": ["PHONE_OSINT_DORKS", "EVIDENCE"],
+      "triggers": ["phone_found"],
+      "modes": {"quick": false, "standard": true, "deep": true},
+      "budget": {"maxRunsPerCase": 5, "timeoutSeconds": 30},
+      "requiresLogin": false,
+      "requiresPaidApi": false
+    },
+    {
+      "toolName": "email_pattern_learner",
+      "enabled": true,
+      "inputTypes": ["official_email", "person_name", "domain"],
+      "outputTypes": ["EMAIL_PATTERN", "EMAIL_CANDIDATE", "EVIDENCE"],
+      "triggers": ["official_email_found", "person_candidate_found"],
+      "modes": {"quick": true, "standard": true, "deep": true},
+      "budget": {"maxRunsPerCase": 20, "timeoutSeconds": 5},
+      "requiresLogin": false,
+      "requiresPaidApi": false
+    }
+  ]
+}

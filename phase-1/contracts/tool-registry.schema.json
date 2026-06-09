@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToolRegistryEntry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "toolName", "displayName", "enabled", "category", "runner", "requires", "produces", "constraints", "runtime"],
+  "properties": {
+    "schemaVersion": { "type": "string", "enum": ["BRV0.1.0"] },
+    "toolName": { "type": "string", "minLength": 1 },
+    "displayName": { "type": "string", "minLength": 1 },
+    "toolVersion": { "type": "string" },
+    "enabled": { "type": "boolean" },
+    "category": { "type": "string", "enum": ["WEBSITE_DISCOVERY", "DOMAIN_OSINT", "COMPANY_VERIFICATION", "PEOPLE_DISCOVERY", "EMAIL_DISCOVERY", "PHONE_DISCOVERY", "EMAIL_VERIFICATION", "PHONE_VERIFICATION", "COMPANY_RESEARCH", "TARGET_FIT_ANALYSIS", "INTERNAL_SCORING", "ENTITY_RESOLUTION", "PERSISTENCE"] },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "outputMode"],
+      "properties": {
+        "type": { "type": "string", "enum": ["SUBPROCESS", "PYTHON_MODULE", "LOCAL_HTTP", "INTERNAL"] },
+        "argvTemplate": { "type": "array", "items": { "type": "string" } },
+        "module": { "type": "string" },
+        "callable": { "type": "string" },
+        "url": { "type": "string" },
+        "workingDir": { "type": "string" },
+        "env": { "type": "object", "additionalProperties": { "type": "string" }, "default": {} },
+        "outputMode": { "type": "string", "enum": ["STDOUT", "FILE", "DIRECT_JSON", "HTTP_JSON"] }
+      }
+    },
+    "inputView": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "viewName": { "type": "string" },
+        "fields": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "required"],
+        "properties": {
+          "path": { "type": "string" },
+          "required": { "type": "boolean" },
+          "fallbackPaths": { "type": "array", "items": { "type": "string" }, "default": [] }
+        }
+      }
+    },
+    "produces": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["COMPANY_CANDIDATE", "PERSON_CANDIDATE", "EMAIL_CONTACT_CANDIDATE", "PHONE_CONTACT_CANDIDATE", "SOCIAL_CONTACT_CANDIDATE", "EMAIL_PATTERN", "VERIFICATION_SIGNAL", "EVIDENCE", "RESEARCH_SUMMARY", "TARGET_FIT_SIGNAL"] }
+    },
+    "capabilities": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiresLogin", "requiresPaidApi", "usesBrowser", "usesStealth", "parallelSafe"],
+      "properties": {
+        "requiresLogin": { "type": "boolean" },
+        "requiresPaidApi": { "type": "boolean" },
+        "usesBrowser": { "type": "boolean" },
+        "usesStealth": { "type": "boolean" },
+        "parallelSafe": { "type": "boolean" },
+        "maxConcurrency": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeoutSeconds", "retryCount"],
+      "properties": {
+        "timeoutSeconds": { "type": "integer", "minimum": 1 },
+        "retryCount": { "type": "integer", "minimum": 0 },
+        "cooldownSeconds": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "risk": { "type": "object", "additionalProperties": true }
+  }
+}

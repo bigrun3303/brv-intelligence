@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AdapterOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "contextId", "nodeId", "toolName", "status", "candidates", "signals", "evidence", "quality", "errors"],
+  "properties": {
+    "schemaVersion": { "type": "string", "enum": ["BRV0.1.0"] },
+    "runId": { "type": "string", "minLength": 1 },
+    "contextId": { "type": "string", "minLength": 1 },
+    "nodeId": { "type": "string", "minLength": 1 },
+    "toolName": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["SUCCESS", "PARTIAL", "FAILED", "SKIPPED", "TIMEOUT", "EMPTY", "POLICY_BLOCKED", "DISABLED"] },
+    "rawOutputRef": { "type": ["string", "null"] },
+    "normalizedOutputRef": { "type": ["string", "null"] },
+    "candidates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["companies", "people", "contacts"],
+      "properties": {
+        "companies": { "type": "array", "items": { "type": "object" } },
+        "people": { "type": "array", "items": { "type": "object" } },
+        "contacts": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emailPatterns", "verificationSignals", "targetFitSignals", "researchSummaries"],
+      "properties": {
+        "emailPatterns": { "type": "array", "items": { "type": "object" } },
+        "verificationSignals": { "type": "array", "items": { "type": "object" } },
+        "targetFitSignals": { "type": "array", "items": { "type": "object" } },
+        "researchSummaries": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "quality": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "resultCount": { "type": "integer", "minimum": 0 },
+        "empty": { "type": "boolean" },
+        "parserConfidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "noiseFlags": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "sanitizationApplied": { "type": "boolean" }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "severity"],
+        "properties": {
+          "code": { "type": "string", "enum": ["MISSING_INPUT", "TOOL_NOT_INSTALLED", "CONFIG_ERROR", "AUTH_REQUIRED", "API_KEY_REQUIRED", "TIMEOUT", "NETWORK_ERROR", "RATE_LIMITED", "EMPTY_RESULT", "PARSE_ERROR", "UNSUPPORTED_OUTPUT", "RUNTIME_ERROR", "POLICY_BLOCKED", "SCHEMA_VALIDATION_FAILED", "SANITIZATION_FAILED"] },
+          "message": { "type": "string" },
+          "severity": { "type": "string", "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"] },
+          "details": { "type": "object", "additionalProperties": true }
+        }
+      }
+    }
+  }
+}

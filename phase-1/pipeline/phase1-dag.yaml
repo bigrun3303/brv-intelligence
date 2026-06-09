@@ -1,0 +1,186 @@
+schemaVersion: BRV0.1.0
+pipelineName: brv_phase1_minimal
+nodes:
+  - nodeId: context.prepare
+    stage: STAGE_0_CONTEXT_PREPARE
+    toolName: internal_context_prepare
+    enabled: true
+    dependsOn:
+    requires:
+      - leadId
+    consumes:
+    produces:
+      - COMPANY_RESEARCH_CONTEXT
+    onFailure: STOP_PIPELINE
+    onEmpty: STOP_PIPELINE
+  - nodeId: context.normalize_company
+    stage: STAGE_0_CONTEXT_PREPARE
+    toolName: internal_context_normalize_company
+    enabled: true
+    dependsOn:
+      - context.prepare
+    requires:
+    consumes:
+      - COMPANY_RESEARCH_CONTEXT
+    produces:
+      - NORMALIZED_COMPANY_CONTEXT
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+  - nodeId: website.discovery
+    stage: STAGE_1_BASE_DISCOVERY
+    toolName: website_builtin
+    enabled: true
+    dependsOn:
+      - context.normalize_company
+    requires:
+      - company.website
+    consumes:
+      - NORMALIZED_COMPANY_CONTEXT
+    produces:
+      - COMPANY_CANDIDATE
+      - EMAIL_CONTACT_CANDIDATE
+      - PHONE_CONTACT_CANDIDATE
+      - SOCIAL_CONTACT_CANDIDATE
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+  - nodeId: email.discovery_emailfinder
+    stage: STAGE_1_BASE_DISCOVERY
+    toolName: emailfinder
+    enabled: true
+    dependsOn:
+      - context.normalize_company
+    requires:
+      - company.domain
+    consumes:
+      - NORMALIZED_COMPANY_CONTEXT
+    produces:
+      - EMAIL_CONTACT_CANDIDATE
+      - EMAIL_PATTERN
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+  - nodeId: people.crosslinked
+    stage: STAGE_4_PEOPLE_DISCOVERY
+    toolName: crosslinked
+    enabled: true
+    dependsOn:
+      - context.normalize_company
+      - website.discovery
+    requires:
+      - company.name
+    consumes:
+      - NORMALIZED_COMPANY_CONTEXT
+      - COMPANY_CANDIDATE
+      - EVIDENCE
+    produces:
+      - PERSON_CANDIDATE
+      - EMAIL_PATTERN
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+  - nodeId: contact.email_pattern_generation
+    stage: STAGE_5_CONTACT_DISCOVERY
+    toolName: internal_email_pattern_generator
+    enabled: true
+    dependsOn:
+      - people.crosslinked
+      - email.discovery_emailfinder
+    requires:
+    consumes:
+      - PERSON_CANDIDATE
+      - EMAIL_PATTERN
+      - EMAIL_CONTACT_CANDIDATE
+    produces:
+      - EMAIL_CONTACT_CANDIDATE
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+  - nodeId: resolution.merge_candidates
+    stage: STAGE_7_ENTITY_RESOLUTION
+    toolName: internal_entity_resolution
+    enabled: true
+    dependsOn:
+      - website.discovery
+      - email.discovery_emailfinder
+      - people.crosslinked
+      - contact.email_pattern_generation
+    requires:
+    consumes:
+      - COMPANY_CANDIDATE
+      - PERSON_CANDIDATE
+      - EMAIL_CONTACT_CANDIDATE
+      - PHONE_CONTACT_CANDIDATE
+      - SOCIAL_CONTACT_CANDIDATE
+      - EMAIL_PATTERN
+      - EVIDENCE
+    produces:
+      - RESOLVED_COMPANY
+      - RESOLVED_PERSON
+      - RESOLVED_CONTACT
+      - LINKED_EVIDENCE
+    onFailure: STOP_PIPELINE
+    onEmpty: STOP_PIPELINE
+  - nodeId: scoring.company_person_contact_scores
+    stage: STAGE_8_SCORING
+    toolName: internal_scoring_engine
+    enabled: true
+    dependsOn:
+      - resolution.merge_candidates
+    requires:
+    consumes:
+      - RESOLVED_COMPANY
+      - RESOLVED_PERSON
+      - RESOLVED_CONTACT
+      - LINKED_EVIDENCE
+    produces:
+      - COMPANY_SCORE
+      - PERSON_SCORE
+      - CONTACT_SCORE
+      - RECOMMENDATION
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+  - nodeId: persistence.write_candidates
+    stage: STAGE_9_PERSISTENCE
+    toolName: internal_candidate_persistence
+    enabled: true
+    dependsOn:
+      - website.discovery
+      - email.discovery_emailfinder
+      - people.crosslinked
+      - contact.email_pattern_generation
+    requires:
+    consumes:
+      - COMPANY_CANDIDATE
+      - PERSON_CANDIDATE
+      - EMAIL_CONTACT_CANDIDATE
+      - PHONE_CONTACT_CANDIDATE
+      - SOCIAL_CONTACT_CANDIDATE
+      - EMAIL_PATTERN
+      - EVIDENCE
+    produces:
+      - PERSISTED_CANDIDATES
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+  - nodeId: persistence.write_final_results
+    stage: STAGE_9_PERSISTENCE
+    toolName: internal_final_persistence
+    enabled: true
+    dependsOn:
+      - scoring.company_person_contact_scores
+      - persistence.write_candidates
+    requires:
+    consumes:
+      - RESOLVED_COMPANY
+      - RESOLVED_PERSON
+      - RESOLVED_CONTACT
+      - LINKED_EVIDENCE
+      - COMPANY_SCORE
+      - PERSON_SCORE
+      - CONTACT_SCORE
+      - RECOMMENDATION
+      - PERSISTED_CANDIDATES
+    produces:
+      - PERSISTED_FINAL_RESULTS
+    onFailure: STOP_PIPELINE
+    onEmpty: STOP_PIPELINE

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EntityCandidate",
+  "oneOf": [
+    { "$ref": "#/$defs/CompanyCandidate" },
+    { "$ref": "#/$defs/PersonCandidate" },
+    { "$ref": "#/$defs/ContactCandidate" }
+  ],
+  "$defs": {
+    "CandidateBase": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["candidateId", "entityType", "provisionalEntityKey", "source", "sourceType", "runId", "rawSourceRef", "confidenceHint", "createdAt"],
+      "properties": {
+        "candidateId": { "type": "string", "minLength": 1 },
+        "entityType": { "type": "string", "enum": ["COMPANY", "PERSON", "CONTACT"] },
+        "provisionalEntityKey": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "sourceType": { "type": "string", "enum": ["AUTOMATED", "HUMAN", "IMPORTED", "SYSTEM_INFERRED"] },
+        "runId": { "type": "string", "minLength": 1 },
+        "rawSourceRef": { "type": ["string", "null"] },
+        "confidenceHint": { "type": "number", "minimum": 0, "maximum": 1 },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "CompanyCandidate": {
+      "allOf": [
+        { "$ref": "#/$defs/CandidateBase" },
+        {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "entityType": { "const": "COMPANY" },
+            "name": { "type": "string" },
+            "normalizedName": { "type": ["string", "null"] },
+            "website": { "type": ["string", "null"] },
+            "domain": { "type": ["string", "null"] },
+            "country": { "type": ["string", "null"] },
+            "countryCode": { "type": ["string", "null"] }
+          }
+        }
+      ]
+    },
+    "PersonCandidate": {
+      "allOf": [
+        { "$ref": "#/$defs/CandidateBase" },
+        {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "entityType": { "const": "PERSON" },
+            "name": { "type": "string" },
+            "normalizedName": { "type": ["string", "null"] },
+            "title": { "type": ["string", "null"] },
+            "normalizedTitle": { "type": ["string", "null"] },
+            "companyName": { "type": ["string", "null"] },
+            "companyDomain": { "type": ["string", "null"] },
+            "profileUrls": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["type", "url"],
+                "properties": {
+                  "type": { "type": "string" },
+                  "url": { "type": "string" }
+                },
+                "additionalProperties": false
+              },
+              "default": []
+            }
+          }
+        }
+      ]
+    },
+    "ContactCandidate": {
+      "allOf": [
+        { "$ref": "#/$defs/CandidateBase" },
+        {
+          "type": "object",
+          "required": ["type", "value", "normalizedValue", "scope", "statusHint"],
+          "properties": {
+            "entityType": { "const": "CONTACT" },
+            "type": { "type": "string", "enum": ["EMAIL", "PHONE", "WHATSAPP", "LINKEDIN", "FACEBOOK", "WEBSITE", "ADDRESS"] },
+            "value": { "type": "string" },
+            "normalizedValue": { "type": "string" },
+            "scope": { "type": "string", "enum": ["COMPANY", "PERSON", "DEPARTMENT", "UNKNOWN"] },
+            "personHint": { "type": ["string", "null"] },
+            "companyDomain": { "type": ["string", "null"] },
+            "statusHint": { "type": "string", "enum": ["OBSERVED", "INFERRED", "CANDIDATE", "GENERIC", "DISCARDED"] }
+          }
+        }
+      ]
+    }
+  }
+}

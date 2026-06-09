@@ -1,0 +1,208 @@
+schemaVersion: BRV0.1.0
+pipelineName: brv_phase3_realrunner
+description: Real pipeline using theHarvester, Website Crawler, News Parser, Email Pattern, MX Check, holehe
+nodes:
+
+  - nodeId: context.prepare
+    stage: STAGE_0_CONTEXT_PREPARE
+    toolName: internal_context_prepare
+    enabled: true
+    produces:
+      - COMPANY_RESEARCH_CONTEXT
+    onFailure: STOP_PIPELINE
+    onEmpty: STOP_PIPELINE
+
+  - nodeId: context.normalize_company
+    stage: STAGE_0_CONTEXT_PREPARE
+    toolName: internal_context_normalize_company
+    enabled: true
+    dependsOn:
+      - context.prepare
+    consumes:
+      - COMPANY_RESEARCH_CONTEXT
+    produces:
+      - NORMALIZED_COMPANY_CONTEXT
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: harvester.domain_osint
+    stage: STAGE_1_BASE_DISCOVERY
+    toolName: theharvester_real
+    enabled: true
+    dependsOn:
+      - context.normalize_company
+    requires:
+      - company.domain
+    consumes:
+      - NORMALIZED_COMPANY_CONTEXT
+    produces:
+      - HOST_CANDIDATE
+      - IP_CANDIDATE
+      - URL_CANDIDATE
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: crawler.website_discovery
+    stage: STAGE_1_BASE_DISCOVERY
+    toolName: website_crawler_real
+    enabled: true
+    dependsOn:
+      - harvester.domain_osint
+    consumes:
+      - HOST_CANDIDATE
+      - URL_CANDIDATE
+    produces:
+      - EMAIL_CONTACT_CANDIDATE
+      - PHONE_CONTACT_CANDIDATE
+      - SOCIAL_CONTACT_CANDIDATE
+      - COMPANY_META
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: news.people_extraction
+    stage: STAGE_3_COMPANY_RESEARCH
+    toolName: news_parser_real
+    enabled: true
+    dependsOn:
+      - crawler.website_discovery
+    consumes:
+      - HOST_CANDIDATE
+    produces:
+      - PERSON_CANDIDATE
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: linkedin.people_import
+    stage: STAGE_3_COMPANY_RESEARCH
+    toolName: linkedin_importer_real
+    enabled: true
+    produces:
+      - PERSON_CANDIDATE
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: email.pattern_learning
+    stage: STAGE_4_PEOPLE_DISCOVERY
+    toolName: email_pattern_learner_real
+    enabled: true
+    dependsOn:
+      - crawler.website_discovery
+    consumes:
+      - EMAIL_CONTACT_CANDIDATE
+    produces:
+      - EMAIL_PATTERN
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: contact.email_generation
+    stage: STAGE_4_PEOPLE_DISCOVERY
+    toolName: email_generator_real
+    enabled: true
+    dependsOn:
+      - email.pattern_learning
+      - news.people_extraction
+      - linkedin.people_import
+    consumes:
+      - PERSON_CANDIDATE
+      - EMAIL_PATTERN
+    produces:
+      - EMAIL_CONTACT_CANDIDATE
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: verification.mx_check
+    stage: STAGE_6_VERIFICATION
+    toolName: mx_check_real
+    enabled: true
+    dependsOn:
+      - contact.email_generation
+    consumes:
+      - EMAIL_CONTACT_CANDIDATE
+    produces:
+      - VERIFICATION_SIGNAL
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: verification.holehe
+    stage: STAGE_6_VERIFICATION
+    toolName: holehe_real
+    enabled: true
+    dependsOn:
+      - contact.email_generation
+    consumes:
+      - EMAIL_CONTACT_CANDIDATE
+    produces:
+      - VERIFICATION_SIGNAL
+      - EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: resolution.merge_all
+    stage: STAGE_7_ENTITY_RESOLUTION
+    toolName: internal_entity_resolution
+    enabled: true
+    dependsOn:
+      - crawler.website_discovery
+      - news.people_extraction
+      - linkedin.people_import
+      - contact.email_generation
+      - verification.mx_check
+      - verification.holehe
+    consumes:
+      - COMPANY_CANDIDATE
+      - PERSON_CANDIDATE
+      - EMAIL_CONTACT_CANDIDATE
+      - PHONE_CONTACT_CANDIDATE
+      - VERIFICATION_SIGNAL
+      - EVIDENCE
+    produces:
+      - RESOLVED_COMPANY
+      - RESOLVED_PERSON
+      - RESOLVED_CONTACT
+      - LINKED_EVIDENCE
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: scoring.final
+    stage: STAGE_8_SCORING
+    toolName: internal_scoring_engine
+    enabled: true
+    dependsOn:
+      - resolution.merge_all
+    consumes:
+      - RESOLVED_COMPANY
+      - RESOLVED_PERSON
+      - RESOLVED_CONTACT
+      - LINKED_EVIDENCE
+    produces:
+      - COMPANY_SCORE
+      - PERSON_SCORE
+      - CONTACT_SCORE
+      - RECOMMENDATION
+    onFailure: CONTINUE
+    onEmpty: CONTINUE
+
+  - nodeId: persistence.write_results
+    stage: STAGE_9_PERSISTENCE
+    toolName: internal_final_persistence
+    enabled: true
+    dependsOn:
+      - scoring.final
+    consumes:
+      - RESOLVED_COMPANY
+      - RESOLVED_PERSON
+      - RESOLVED_CONTACT
+      - COMPANY_SCORE
+      - PERSON_SCORE
+      - CONTACT_SCORE
+      - RECOMMENDATION
+    produces:
+      - PERSISTED_FINAL_RESULTS
+    onFailure: CONTINUE
+    onEmpty: CONTINUE

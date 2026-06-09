@@ -1,0 +1,53 @@
+schemaVersion: BRV0.1.0
+toolName: emailfinder
+displayName: EmailFinder
+toolVersion: phase1-fixture
+enabled: true
+category: EMAIL_DISCOVERY
+runner:
+  type: SUBPROCESS
+  outputMode: STDOUT
+  argvTemplate:
+    - python3
+    - emailfinder.py
+    - --domain
+    - "{company.domain}"
+  workingDir: external-tools/emailfinder
+inputView:
+  viewName: EmailFinderInputView
+  fields:
+    domain: company.domain
+requires:
+  - path: company.domain
+    required: true
+    fallbackPaths:
+      - company.website
+produces:
+  - EMAIL_CONTACT_CANDIDATE
+  - EMAIL_PATTERN
+  - EVIDENCE
+capabilities:
+  findPeople: false
+  findEmailContacts: true
+  findPhoneContacts: false
+  inferEmailPatterns: true
+  verifyEmail: false
+  verifyPhone: false
+  verifyCompany: false
+  researchCompany: false
+constraints:
+  requiresLogin: false
+  requiresPaidApi: false
+  usesBrowser: false
+  usesStealth: false
+  parallelSafe: true
+  maxConcurrency: 1
+runtime:
+  timeoutSeconds: 120
+  retryCount: 1
+  cooldownSeconds: 10
+risk:
+  networkAccess: true
+  externalPlatform: SEARCH_ENGINE_PUBLIC
+  rateLimitRisk: MEDIUM
+  policyNotes: Public search/email discovery only; no login; no paid API; generic emails must not be treated as person contacts.

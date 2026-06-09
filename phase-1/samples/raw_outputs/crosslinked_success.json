@@ -1,0 +1,31 @@
+{
+  "source": "crosslinked",
+  "company": {
+    "name": "ABC Building Materials LLC",
+    "domain": "abcsteel.com"
+  },
+  "people": [
+    {
+      "name": "David Brown",
+      "title": "Procurement Manager",
+      "company": "ABC Building Materials LLC",
+      "linkedinUrl": "https://www.linkedin.com/in/david-brown-abcsteel",
+      "emailPattern": "first.last",
+      "confidenceHint": 0.72
+    },
+    {
+      "name": "Sarah Ali",
+      "title": "Supply Chain Manager",
+      "company": "ABC Building Materials LLC",
+      "linkedinUrl": "https://www.linkedin.com/in/sarah-ali-abcsteel",
+      "emailPattern": "first.last",
+      "confidenceHint": 0.66
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.linkedin.com/search/results/people/?keywords=ABC%20Building%20Materials%20procurement",
+      "snippet": "David Brown - Procurement Manager at ABC Building Materials LLC"
+    }
+  ]
+}

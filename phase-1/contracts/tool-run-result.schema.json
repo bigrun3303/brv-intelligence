@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToolRunResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "nodeId", "toolName", "status", "startedAt", "attempt", "paths"],
+  "properties": {
+    "schemaVersion": { "type": "string", "enum": ["BRV0.1.0"] },
+    "runId": { "type": "string", "minLength": 1 },
+    "nodeId": { "type": "string", "minLength": 1 },
+    "toolName": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["SUCCESS", "PARTIAL", "FAILED", "SKIPPED", "TIMEOUT", "EMPTY", "POLICY_BLOCKED", "DISABLED"] },
+    "startedAt": { "type": "string" },
+    "finishedAt": { "type": ["string", "null"] },
+    "durationMs": { "type": ["integer", "null"], "minimum": 0 },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "exitCode": { "type": ["integer", "null"] },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stdout": { "type": ["string", "null"] },
+        "stderr": { "type": ["string", "null"] },
+        "rawOutput": { "type": ["string", "null"] },
+        "normalizedOutput": { "type": ["string", "null"] }
+      }
+    },
+    "error": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["code", "message", "severity"],
+      "properties": {
+        "code": { "type": "string", "enum": ["CONTEXT_INVALID", "MISSING_INPUT", "TOOL_NOT_INSTALLED", "CONFIG_ERROR", "AUTH_REQUIRED", "API_KEY_REQUIRED", "TIMEOUT", "NETWORK_ERROR", "RATE_LIMITED", "EMPTY_RESULT", "PARSE_ERROR", "UNSUPPORTED_OUTPUT", "RUNTIME_ERROR", "POLICY_BLOCKED", "SCHEMA_VALIDATION_FAILED", "SANITIZATION_FAILED", "DISABLED"] },
+        "message": { "type": "string" },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"] },
+        "details": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "metrics": { "type": "object", "additionalProperties": true }
+  }
+}

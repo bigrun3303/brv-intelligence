@@ -1,0 +1,65 @@
+[
+  {
+    "id": "uae_mobile_etisalat",
+    "phone": "+971501234567",
+    "region": "AE",
+    "description": "UAE mobile number on Etisalat network",
+    "expectedValid": true,
+    "expectedCountry": "AE",
+    "expectedCarrier": "Etisalat",
+    "expectedLineType": "MOBILE",
+    "expectedWhatsApp": true,
+    "expectedRedFlags": 0
+  },
+  {
+    "id": "uae_landline_emsteel",
+    "phone": "+97125511187",
+    "region": "AE",
+    "description": "EMSTEEL landline from Phase 1 fixture",
+    "expectedValid": true,
+    "expectedCountry": "AE",
+    "expectedCarrier": "unknown",
+    "expectedLineType": "FIXED_LINE",
+    "expectedWhatsApp": false,
+    "expectedRedFlags": 0
+  },
+  {
+    "id": "china_mobile",
+    "phone": "+8613800138000",
+    "region": "CN",
+    "description": "China mobile — should trigger red flag",
+    "expectedValid": true,
+    "expectedCountry": "CN",
+    "expectedCarrier": "China Mobile",
+    "expectedLineType": "MOBILE",
+    "expectedWhatsApp": false,
+    "expectedRedFlags": 1
+  },
+  {
+    "id": "india_mobile",
+    "phone": "+919876543210",
+    "region": "IN",
+    "description": "India mobile — should trigger red flag",
+    "expectedValid": true,
+    "expectedCountry": "IN",
+    "expectedLineType": "MOBILE",
+    "expectedRedFlags": 1
+  },
+  {
+    "id": "invalid_too_short",
+    "phone": "+1234",
+    "region": null,
+    "description": "Too short to be a valid number",
+    "expectedValid": false,
+    "expectedRedFlags": 1
+  },
+  {
+    "id": "uae_local_format",
+    "phone": "0501234567",
+    "region": "AE",
+    "description": "UAE local format without country code — should still parse",
+    "expectedValid": true,
+    "expectedCountry": "AE",
+    "expectedE164": "+971501234567"
+  }
+]

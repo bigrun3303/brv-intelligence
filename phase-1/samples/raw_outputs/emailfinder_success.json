@@ -1,0 +1,34 @@
+{
+  "source": "emailfinder",
+  "domain": "abcsteel.com",
+  "emails": [
+    {
+      "value": "sales@abcsteel.com",
+      "kind": "department",
+      "sourceUrl": "https://www.abcsteel.com/about"
+    },
+    {
+      "value": "procurement@abcsteel.com",
+      "kind": "department",
+      "sourceUrl": "https://www.abcsteel.com/contact"
+    },
+    {
+      "value": "david.brown@abcsteel.com",
+      "kind": "person_candidate",
+      "sourceUrl": "https://search.example/abcsteel-email"
+    }
+  ],
+  "emailPatterns": [
+    {
+      "pattern": "first.last",
+      "example": "david.brown@abcsteel.com",
+      "confidenceHint": 0.65
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.abcsteel.com/contact",
+      "snippet": "Contact procurement@abcsteel.com for purchasing inquiries."
+    }
+  ]
+}

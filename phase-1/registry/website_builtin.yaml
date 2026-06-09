@@ -1,0 +1,52 @@
+schemaVersion: BRV0.1.0
+toolName: website_builtin
+displayName: Website Built-in Discovery
+toolVersion: phase1-fixture
+enabled: true
+category: WEBSITE_DISCOVERY
+runner:
+  type: INTERNAL
+  outputMode: DIRECT_JSON
+  module: brv_adapters.website_builtin
+  callable: run
+inputView:
+  viewName: WebsiteBuiltinInputView
+  fields:
+    website: company.website
+    domain: company.domain
+    productContext: businessContext.productContext
+requires:
+  - path: company.website
+    required: true
+    fallbackPaths: []
+produces:
+  - COMPANY_CANDIDATE
+  - EMAIL_CONTACT_CANDIDATE
+  - PHONE_CONTACT_CANDIDATE
+  - SOCIAL_CONTACT_CANDIDATE
+  - EVIDENCE
+capabilities:
+  findPeople: false
+  findEmailContacts: true
+  findPhoneContacts: true
+  inferEmailPatterns: false
+  verifyEmail: false
+  verifyPhone: false
+  verifyCompany: true
+  researchCompany: false
+constraints:
+  requiresLogin: false
+  requiresPaidApi: false
+  usesBrowser: false
+  usesStealth: false
+  parallelSafe: true
+  maxConcurrency: 2
+runtime:
+  timeoutSeconds: 60
+  retryCount: 1
+  cooldownSeconds: 5
+risk:
+  networkAccess: true
+  externalPlatform: WEBSITE_PUBLIC
+  rateLimitRisk: LOW
+  policyNotes: Public website fetch only; no login; no stealth; depth limited by CompanyResearchContext.policy.maxCrawlDepth.

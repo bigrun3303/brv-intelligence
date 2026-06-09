@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "evidenceId", "runId", "source", "evidenceType", "collectedAt"],
+  "properties": {
+    "schemaVersion": { "type": "string", "enum": ["BRV0.1.0"] },
+    "evidenceId": { "type": "string", "minLength": 1 },
+    "runId": { "type": "string", "minLength": 1 },
+    "candidateId": { "type": ["string", "null"] },
+    "entityType": { "type": "string", "enum": ["COMPANY", "PERSON", "CONTACT"] },
+    "provisionalEntityKey": { "type": ["string", "null"] },
+    "resolvedEntityKey": { "type": ["string", "null"] },
+    "finalEntityId": { "type": ["string", "integer", "null"] },
+    "source": { "type": "string", "minLength": 1 },
+    "evidenceType": { "type": "string", "enum": ["WEBSITE_PAGE", "PUBLIC_PROFILE", "SEARCH_RESULT", "MAPS_LISTING", "EMAIL_OBSERVED", "PHONE_OBSERVED", "EMAIL_PATTERN_INFERRED", "EMAIL_ACTIVITY_SIGNAL", "PHONE_VALIDATION_SIGNAL", "COMPANY_PROFILE", "TARGET_FIT_SIGNAL"] },
+    "url": { "type": ["string", "null"] },
+    "snippet": { "type": ["string", "null"] },
+    "rawSourceRef": { "type": ["string", "null"] },
+    "collectedAt": { "type": "string" },
+    "confidenceHint": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+  },
+  "anyOf": [
+    { "required": ["candidateId"] },
+    { "required": ["provisionalEntityKey"] }
+  ],
+  "oneOf": [
+    { "required": ["url"] },
+    { "required": ["rawSourceRef"] }
+  ]
+}

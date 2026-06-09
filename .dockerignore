@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+*.md
+data_base/*.bak
+data_base/backups/
+.hermes/
+.pytest_cache/
+__pycache__/
+**/tests/
+**/.venv/

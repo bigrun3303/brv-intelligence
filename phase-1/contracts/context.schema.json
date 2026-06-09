@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CompanyResearchContext",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contextId", "runId", "leadId", "company", "policy", "runtime"],
+  "properties": {
+    "schemaVersion": { "type": "string", "enum": ["BRV0.1.0"] },
+    "contextId": { "type": "string", "minLength": 1 },
+    "runId": { "type": "string", "minLength": 1 },
+    "leadId": { "type": ["integer", "string"] },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "normalizedName": { "type": ["string", "null"] },
+        "website": { "type": ["string", "null"] },
+        "domain": { "type": ["string", "null"] },
+        "country": { "type": ["string", "null"] },
+        "countryCode": { "type": ["string", "null"] },
+        "city": { "type": ["string", "null"] },
+        "addressHint": { "type": ["string", "null"] },
+        "phoneHints": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "emailHints": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "socialHints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "url"],
+            "properties": {
+              "type": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          },
+          "default": []
+        }
+      },
+      "anyOf": [
+        { "required": ["name"] },
+        { "required": ["website"] },
+        { "required": ["domain"] }
+      ]
+    },
+    "businessContext": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "productContext": { "type": ["string", "null"] },
+        "targetMarket": { "type": ["string", "null"] },
+        "targetCustomerTypes": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "targetRoleKeywords": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "negativeRoleKeywords": { "type": "array", "items": { "type": "string" }, "default": [] }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowLoginRequiredTools", "allowPaidApiTools", "allowStealthBrowser"],
+      "properties": {
+        "allowLoginRequiredTools": { "type": "boolean" },
+        "allowPaidApiTools": { "type": "boolean" },
+        "allowStealthBrowser": { "type": "boolean" },
+        "respectRobotsTxt": { "type": "boolean", "default": true },
+        "excludedMarkets": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "excludedSignals": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "maxCrawlDepth": { "type": "integer", "minimum": 0, "default": 1 }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "qualityOverQuantity": { "type": "boolean" },
+        "maxPeopleCandidates": { "type": "integer", "minimum": 0 },
+        "preferPersonalEmail": { "type": "boolean" },
+        "preserveHumanEditedData": { "type": "boolean" },
+        "includeGenericContacts": { "type": "boolean" },
+        "markGenericContactsLowerPriority": { "type": "boolean" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["FULL_RESEARCH", "COMPANY_ONLY", "KEY_PERSON_ONLY", "CONTACT_ONLY", "VERIFY_ONLY", "RETRY_FAILED_ONLY"] },
+        "rateLimitProfile": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"], "default": "LOW" },
+        "maxRuntimeSeconds": { "type": "integer", "minimum": 1 },
+        "language": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "metadata": { "type": "object", "additionalProperties": true }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source": "website_builtin",
+  "company": {
+    "name": "ABC Building Materials LLC",
+    "website": "https://www.abcsteel.com/about",
+    "domain": "abcsteel.com",
+    "country": "UAE"
+  },
+  "emails": [
+    {
+      "value": "sales@abcsteel.com",
+      "sourceUrl": "https://www.abcsteel.com/about"
+    }
+  ],
+  "phones": [
+    {
+      "value": "+971 50 123 4567",
+      "sourceUrl": "https://www.abcsteel.com/contact"
+    }
+  ],
+  "socials": [
+    {
+      "type": "linkedin_company",
+      "url": "https://www.linkedin.com/company/abc-building-materials"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.abcsteel.com/about",
+      "title": "About ABC Building Materials LLC",
+      "snippet": "ABC Building Materials LLC supplies steel and building materials in the UAE."
+    },
+    {
+      "url": "https://www.abcsteel.com/contact",
+      "title": "Contact ABC Building Materials LLC",
+      "snippet": "Contact our sales and procurement support team for inquiries."
+    }
+  ]
+}

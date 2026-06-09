@@ -1,0 +1,60 @@
+schemaVersion: BRV0.1.0
+toolName: crosslinked
+displayName: CrossLinked
+toolVersion: phase1-fixture
+enabled: true
+category: PEOPLE_DISCOVERY
+runner:
+  type: SUBPROCESS
+  outputMode: STDOUT
+  argvTemplate:
+    - python3
+    - crosslinked.py
+    - --company
+    - "{company.name}"
+    - --domain
+    - "{company.domain}"
+  workingDir: external-tools/crosslinked
+inputView:
+  viewName: CrossLinkedInputView
+  fields:
+    companyName: company.name
+    domain: company.domain
+    targetRoleKeywords: businessContext.targetRoleKeywords
+requires:
+  - path: company.name
+    required: true
+    fallbackPaths: []
+  - path: company.domain
+    required: false
+    fallbackPaths:
+      - company.website
+produces:
+  - PERSON_CANDIDATE
+  - EMAIL_PATTERN
+  - EVIDENCE
+capabilities:
+  findPeople: true
+  findEmailContacts: false
+  findPhoneContacts: false
+  inferEmailPatterns: true
+  verifyEmail: false
+  verifyPhone: false
+  verifyCompany: false
+  researchCompany: false
+constraints:
+  requiresLogin: false
+  requiresPaidApi: false
+  usesBrowser: false
+  usesStealth: false
+  parallelSafe: false
+  maxConcurrency: 1
+runtime:
+  timeoutSeconds: 120
+  retryCount: 1
+  cooldownSeconds: 10
+risk:
+  networkAccess: true
+  externalPlatform: LINKEDIN_PUBLIC
+  rateLimitRisk: MEDIUM
+  policyNotes: Public indexed LinkedIn/profile data only; no login; no stealth; no automated outreach.
