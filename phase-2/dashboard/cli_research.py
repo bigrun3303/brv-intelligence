@@ -115,9 +115,10 @@ def _parse_harvester_output(stdout: str) -> dict:
 
 
 def run_harvester(domain: str) -> dict:
-    """Run theHarvester via uv subprocess wrapper."""
+    """Run theHarvester via uv subprocess wrapper or direct CLI."""
+    harvester_cmd = os.environ.get("BRV_HARVESTER_CMD", "theHarvester")
     harvester_dir = str(BRV_BASE / "phase-2/external-tools/theharvester")
-    cmd = ["uv", "run", "theHarvester", "-d", domain,
+    cmd = [harvester_cmd, "-d", domain,
            "-b", "crtsh,dnsdumpster,hackertarget,rapiddns,subdomaincenter,urlscan,certspotter",
            "-l", "200", "-q"]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=120,
@@ -135,8 +136,9 @@ def run_mx_check(domain: str) -> dict:
     mx_venv = str(BRV_BASE / "phase-2/mx-check/.venv/bin/python")
     safe_domain = shlex.quote(domain)
     code = f"from mx_check import mx_check; print(mx_check({safe_domain}))"
-    result = subprocess.run([mx_venv, "-c", code],
-                            capture_output=True, text=True, timeout=30)
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(BRV_BASE / "phase-2/mx-check/src")
+    result = subprocess.run([mx_venv, "-c", code], capture_output=True, text=True, timeout=30, env=env)
     return {"tool": "mx_check", "exit_code": result.returncode, "output": result.stdout.strip()}
 
 
@@ -149,8 +151,9 @@ def run_email_pattern(domain: str, emails: list[str]) -> dict:
         f"from email_pattern import learn_pattern; "
         f"print(learn_pattern({safe_domain}, [{quoted_emails}]))"
     )
-    result = subprocess.run([mx_venv, "-c", code],
-                            capture_output=True, text=True, timeout=30)
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(BRV_BASE / "phase-2/email-pattern/src")
+    result = subprocess.run([mx_venv, "-c", code], capture_output=True, text=True, timeout=30, env=env)
     return {"tool": "email_pattern", "exit_code": result.returncode, "output": result.stdout.strip()}
 
 
