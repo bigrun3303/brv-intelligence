@@ -1,0 +1,17 @@
+services:
+  brv:
+    build: .
+    container_name: brv-intelligence
+    ports:
+      - "8502:8502"
+      - "8503:8503"
+    volumes:
+      - ./data_base:/app/data_base
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8503/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

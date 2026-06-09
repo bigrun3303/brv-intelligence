@@ -1,3 +1,4 @@
+from dotenv import load_dotenv; load_dotenv()
 """数据库管理面板 — 查看/编辑/标记/导出."""
 import streamlit as st
 import os

@@ -1,3 +1,4 @@
+from dotenv import load_dotenv; load_dotenv()
 """研究面板 — 异步触发 Pipeline + 手动轮询状态."""
 import os
 import requests

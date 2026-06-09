@@ -1,3 +1,4 @@
+from dotenv import load_dotenv; load_dotenv()
 """调查工作台 UI — Case / People / Email / Review queue."""
 import os
 import requests

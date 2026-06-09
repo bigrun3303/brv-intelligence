@@ -9,3 +9,5 @@ data_base/backups/
 __pycache__/
 **/tests/
 **/.venv/
+
+**/tests/

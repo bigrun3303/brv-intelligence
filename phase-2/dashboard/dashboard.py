@@ -1,3 +1,4 @@
+from dotenv import load_dotenv; load_dotenv()
 """BRV Intelligence Dashboard — Multipage Home."""
 import streamlit as st
 st.set_page_config(page_title="BRV Intelligence", page_icon="🔍", layout="wide")

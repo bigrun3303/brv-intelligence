@@ -37,3 +37,7 @@ Thumbs.db
 
 # Hermes Agent
 .hermes/
+
+# Ensure .env excluded but .env.example kept
+.env
+!.env.example

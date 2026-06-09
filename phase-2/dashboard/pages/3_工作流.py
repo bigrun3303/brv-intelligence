@@ -1,3 +1,4 @@
+from dotenv import load_dotenv; load_dotenv()
 """工作流历史面板 — 查看每次研究的完整运行记录."""
 import streamlit as st
 import os

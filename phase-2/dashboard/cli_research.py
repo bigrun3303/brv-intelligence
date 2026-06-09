@@ -117,7 +117,10 @@ def _parse_harvester_output(stdout: str) -> dict:
 def run_harvester(domain: str) -> dict:
     """Run theHarvester via uv subprocess wrapper or direct CLI."""
     harvester_cmd = os.environ.get("BRV_HARVESTER_CMD", "theHarvester")
-    harvester_dir = str(BRV_BASE / "phase-2/external-tools/theharvester")
+    harvester_dir = os.environ.get(
+        "BRV_HARVESTER_DIR",
+        str(BRV_BASE / "phase-2/external-tools/theharvester")
+    )
     cmd = [harvester_cmd, "-d", domain,
            "-b", "crtsh,dnsdumpster,hackertarget,rapiddns,subdomaincenter,urlscan,certspotter",
            "-l", "200", "-q"]
@@ -133,18 +136,27 @@ def run_harvester(domain: str) -> dict:
 
 def run_mx_check(domain: str) -> dict:
     """Run MX check via mx-check venv subprocess."""
-    mx_venv = str(BRV_BASE / "phase-2/mx-check/.venv/bin/python")
+    mx_venv = os.environ.get(
+        "BRV_MX_PYTHON",
+        str(BRV_BASE / "phase-2/mx-check/.venv/bin/python")
+    )
     safe_domain = shlex.quote(domain)
     code = f"from mx_check import mx_check; print(mx_check({safe_domain}))"
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(BRV_BASE / "phase-2/mx-check/src")
+    env["PYTHONPATH"] = os.environ.get(
+        "BRV_MX_SRC",
+        str(BRV_BASE / "phase-2/mx-check/src")
+    )
     result = subprocess.run([mx_venv, "-c", code], capture_output=True, text=True, timeout=30, env=env)
     return {"tool": "mx_check", "exit_code": result.returncode, "output": result.stdout.strip()}
 
 
 def run_email_pattern(domain: str, emails: list[str]) -> dict:
     """Learn email pattern via mx-check venv subprocess."""
-    mx_venv = str(BRV_BASE / "phase-2/mx-check/.venv/bin/python")
+    mx_venv = os.environ.get(
+        "BRV_MX_PYTHON",
+        str(BRV_BASE / "phase-2/mx-check/.venv/bin/python")
+    )
     safe_domain = shlex.quote(domain)
     quoted_emails = ", ".join(shlex.quote(e) for e in emails)
     code = (
@@ -152,7 +164,10 @@ def run_email_pattern(domain: str, emails: list[str]) -> dict:
         f"print(learn_pattern({safe_domain}, [{quoted_emails}]))"
     )
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(BRV_BASE / "phase-2/email-pattern/src")
+    env["PYTHONPATH"] = os.environ.get(
+        "BRV_EMAIL_PATTERN_SRC",
+        str(BRV_BASE / "phase-2/email-pattern/src")
+    )
     result = subprocess.run([mx_venv, "-c", code], capture_output=True, text=True, timeout=30, env=env)
     return {"tool": "email_pattern", "exit_code": result.returncode, "output": result.stdout.strip()}
 
